@@ -1,0 +1,25 @@
+/* Tozalash xizmati: yorug‘ va toza: akva va limon ranglari, yumaloq Fredoka shrifti, “oldin/keyin” surgichi va tekshiruv ro‘yxati ko‘rinishidagi xizmatlar. */
+:root{--bg:#f2fbfa;--surface:#fff;--ink:#073b39;--muted:#3d6664;--line:#c4e8e4;--lemon:#ffe45c;--aqua:#bdeee9;--radius:26px;--btn-radius:999px;--display:"Fredoka",system-ui,sans-serif;--body:"Nunito Sans",system-ui,sans-serif}
+h1,h2,h3,h4{font-weight:600}h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.04}
+.top{background:#ffffffe6;backdrop-filter:blur(8px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center;padding-block:clamp(30px,5vw,70px)}
+.hero-copy{display:grid;gap:22px;justify-items:start}
+.ba{position:relative;border-radius:34px;overflow:hidden;box-shadow:0 0 0 10px #fff,0 30px 60px -30px #0b7a7566;aspect-ratio:4/3}
+.ba svg,.ba .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .dirty{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 12px #0004;pointer-events:none}
+.ba-range{position:absolute;inset:0}.ba-range input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-range:focus-within{outline:4px solid var(--lemon);outline-offset:-4px}
+.ba figcaption{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}.ba figcaption span{background:#fff;padding:4px 14px;border-radius:999px;font:600 1rem var(--display)}
+.calc-box{background:var(--aqua);border-radius:34px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:'type rooms' 'extra total' 'go total';gap:22px 40px;align-items:center}.calc-box fieldset{grid-area:type}.rooms{grid-area:rooms}.check{grid-area:extra}.total{grid-area:total}.calc-box .btn{grid-area:go}
+.calc-box legend{font:600 1.2rem var(--display);margin-bottom:10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}.chips input{position:absolute;inset:0;opacity:0;cursor:pointer}.chips span{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;font-weight:700;min-height:44px}.chips input:checked+span{background:var(--ink);color:#fff}.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.rooms{display:grid;gap:6px;font-weight:700}.check{display:flex;gap:10px;align-items:center;font-weight:700}.check input{width:22px;height:22px;accent-color:var(--ink)}
+.total{background:#fff;border-radius:22px;padding:18px 22px;display:grid}.total span{color:var(--muted)}.total output{font:600 clamp(1.8rem,3vw,2.4rem) var(--display)}
+.items{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.group-title{font-size:1.4rem}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 16px;align-items:start;background:var(--surface);border-radius:var(--radius);padding:20px;border:2px solid var(--line)}
+.item::before{content:"";width:44px;height:44px;border-radius:50%;background:var(--lemon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23073b39' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat;grid-row:span 3}
+.item-img{grid-column:1/-1}.item-main{grid-column:2/-1}.item-price{grid-column:2;font-size:1.1rem}.item-meta{grid-column:3;grid-row:2;align-self:center}.item-link{grid-column:2;color:var(--accent)}
+.faq summary{font-family:var(--display)}.visit{background:var(--lemon)}.foot{background:var(--ink)}
+.form{background:#fff;border-radius:30px;padding:clamp(20px,3vw,34px)}
+@media(max-width:860px){.hero,.calc-box{grid-template-columns:minmax(0,1fr)}.calc-box{grid-template-areas:'type' 'rooms' 'extra' 'total' 'go'}}

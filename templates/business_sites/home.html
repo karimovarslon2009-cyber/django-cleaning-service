@@ -1,0 +1,38 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <div class="hero-copy">
+    <h1>{{ site.hero }}</h1>
+    <p class="lead">{{ site.description }}</p>
+    <a class="btn" href="#calc">Narxni hisoblash</a>
+  </div>
+  <figure class="ba" style="--p:50%">
+    {% if site.cover_image_url %}<img class="cover" src="{{ site.cover_image_url }}" alt="">{% else %}<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#e8faf8"/><rect x="40" y="36" width="150" height="150" rx="6" fill="#bfeeea" stroke="#0b4f4c" stroke-width="6"/><path d="M115 36v150M40 111h150" stroke="#0b4f4c" stroke-width="5"/><path d="M60 60l30-12M140 52l26 16" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="0" y="236" width="400" height="64" fill="#9fdcd5"/><rect x="230" y="150" width="130" height="90" rx="12" fill="#ffe45c"/><rect x="240" y="118" width="110" height="44" rx="12" fill="#ffd21f"/><circle cx="96" cy="222" r="22" fill="#0b7a75"/><path d="M96 200c-14-18-6-34 0-40 6 6 14 22 0 40z" fill="#2fb37a"/><g fill="#fff"><path d="M330 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M220 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>
+    <svg class="dirty" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#cfc6b4"/><rect x="40" y="36" width="150" height="150" rx="6" fill="#a9a48f" stroke="#5c5442" stroke-width="6"/><path d="M115 36v150M40 111h150" stroke="#5c5442" stroke-width="5"/><rect x="0" y="236" width="400" height="64" fill="#a3967a"/><rect x="230" y="150" width="130" height="90" rx="12" fill="#c4ae55"/><rect x="240" y="118" width="110" height="44" rx="12" fill="#b59f3f"/><circle cx="96" cy="222" r="22" fill="#5b6b5a"/><path d="M96 200c-14-18-6-34 0-40 6 6 14 22 0 40z" fill="#7a7a4a"/><g fill="#6e604a" opacity=".55"><ellipse cx="80" cy="80" rx="26" ry="14"/><ellipse cx="160" cy="150" rx="20" ry="9"/><ellipse cx="300" cy="200" rx="30" ry="8"/><ellipse cx="60" cy="260" rx="40" ry="10"/><ellipse cx="250" cy="275" rx="34" ry="7"/></g><g stroke="#6e604a" stroke-width="2" opacity=".5"><path d="M210 30l20 30M350 90l-20 26M20 170l30 6"/></g></svg>{% endif %}
+    <label class="ba-range"><span class="vh">Oldin va keyin holatini solishtirish</span><input type="range" min="0" max="100" value="50" data-ba></label>
+    <figcaption><span>Oldin</span><span>Keyin</span></figcaption>
+  </figure>
+</section>
+<section class="wrap block calc" id="calc">
+  <div class="block-head"><h2>Taxminan qancha turadi?</h2><p>Namunaviy hisob. Aniq narxni operator tasdiqlaydi.</p></div>
+  <form class="calc-box" action="{% url 'contact' %}" method="get" data-calc>
+    <fieldset><legend>Joy turi</legend><div class="chips">
+      <label><input type="radio" name="property_type" value="Xonadon" data-base="300000" data-room="90000" checked><span>Xonadon, kundalik</span></label>
+      <label><input type="radio" name="property_type" value="Hovli uy" data-base="600000" data-room="150000"><span>General tozalash</span></label>
+      <label><input type="radio" name="property_type" value="Ta’mirdan keyin" data-base="900000" data-room="250000"><span>Ta’mirdan keyin</span></label>
+    </div></fieldset>
+    <label class="rooms"><span>Xonalar soni: <b data-rooms-out>2</b></span><input type="range" name="rooms" min="1" max="7" value="2"></label>
+    <label class="check"><input type="checkbox" data-add="160000"> <span>Derazalar ham (4 ta)</span></label>
+    <div class="total"><span>Taxminiy narx</span><output data-total>390 000 so‘m</output></div>
+    <button class="btn" type="submit">Shu hisob bilan buyurtma berish</button>
+  </form>
+</section>
+<section class="wrap block">
+  <h2>Xizmatlar</h2>
+  {% include "business_sites/_items.html" %}
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}
